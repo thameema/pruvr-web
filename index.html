@@ -1,0 +1,846 @@
+<!doctype html>
+<html lang="en" data-theme="crimson">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pruvr.ai — Proof-Carrying Enterprise AI</title>
+  <meta name="description" content="Answers you can prove, not just generate. Pruvr anchors every AI claim to exact source passages, preserves critical qualifiers, audits calculations, and abstains cleanly when evidence is absent." />
+  <meta name="theme-color" content="#BE123C" />
+  <link rel="canonical" href="https://pruvr.ai/" />
+  <meta property="og:title" content="Pruvr.ai — Proof-Carrying Enterprise AI" />
+  <meta property="og:description" content="Answers you can prove, not just generate. Source-anchored enterprise AI with deterministic checks and clean abstention." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://pruvr.ai/" />
+  <link rel="icon" href="assets/logo-b-brackets.svg" type="image/svg+xml" id="dynamic-favicon" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=3" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Internal Preview Switcher Strip (remove before public launch) -->
+  <div class="brand-bar" id="brand-bar" role="region" aria-label="Internal brand and theme preview controls">
+    <div class="container brand-bar-inner">
+      <div class="switcher-group" role="group" aria-label="Color theme switcher">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span class="switcher-label">Theme (12):</span>
+        <button type="button" class="pill-btn active" data-theme-pick="crimson" aria-pressed="true"><span class="theme-dot" style="background:#BE123C;"></span> Crimson</button>
+        <button type="button" class="pill-btn" data-theme-pick="burgundy" aria-pressed="false"><span class="theme-dot" style="background:#881337;"></span> Burgundy</button>
+        <button type="button" class="pill-btn" data-theme-pick="obsidian" aria-pressed="false"><span class="theme-dot" style="background:#111318;"></span> Obsidian</button>
+        <button type="button" class="pill-btn" data-theme-pick="nordic" aria-pressed="false"><span class="theme-dot" style="background:#334155;"></span> Nordic Slate</button>
+        <button type="button" class="pill-btn" data-theme-pick="steel" aria-pressed="false"><span class="theme-dot" style="background:#2C5980;"></span> Steel</button>
+        <button type="button" class="pill-btn" data-theme-pick="navy" aria-pressed="false"><span class="theme-dot" style="background:#0F2D52;"></span> Navy</button>
+        <button type="button" class="pill-btn" data-theme-pick="cobalt" aria-pressed="false"><span class="theme-dot" style="background:#1D4ED8;"></span> Cobalt</button>
+        <button type="button" class="pill-btn" data-theme-pick="azure" aria-pressed="false"><span class="theme-dot" style="background:#0369A1;"></span> Azure</button>
+        <button type="button" class="pill-btn" data-theme-pick="terracotta" aria-pressed="false"><span class="theme-dot" style="background:#B54424;"></span> Terracotta</button>
+        <button type="button" class="pill-btn" data-theme-pick="flame" aria-pressed="false"><span class="theme-dot" style="background:#C2410C;"></span> Orange</button>
+        <button type="button" class="pill-btn" data-theme-pick="bronze" aria-pressed="false"><span class="theme-dot" style="background:#855320;"></span> Bronze</button>
+        <button type="button" class="pill-btn" data-theme-pick="gold" aria-pressed="false"><span class="theme-dot" style="background:#9A5B04;"></span> Gold</button>
+      </div>
+      <div class="switcher-group" role="group" aria-label="Logo concept switcher">
+        <span class="switcher-label">Logo:</span>
+        <button type="button" class="pill-btn" data-logo="a" aria-pressed="false">A · Proof Prism P</button>
+        <button type="button" class="pill-btn active" data-logo="b" aria-pressed="true">B · Citation Brackets</button>
+        <button type="button" class="pill-btn" data-logo="c" aria-pressed="false">C · Evidence Graph</button>
+        <button type="button" class="bar-dismiss" id="dismiss-brand-bar" aria-label="Hide preview bar" title="Hide preview bar">&times;</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation -->
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="#main-content" class="logo-lockup" aria-label="Pruvr.ai Home">
+        <span class="logo-mark-box js-active-logo"><img src="assets/logo-b-brackets.svg" width="32" height="32" alt="" /></span>
+        <span class="logo-wordmark">pruvr<span class="dot-ai">.ai</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#why">Why Pruvr</a>
+        <a href="#architecture">How It Works</a>
+        <a href="#assurance">Assurance Modes</a>
+        <a href="#solutions">Solutions</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#brand">Brand Studio</a>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="btn btn-ghost" data-open-modal="demo">Contact Sales</button>
+        <button type="button" class="btn btn-primary" data-open-modal="demo">Request Demo &rarr;</button>
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Toggle navigation menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"/>
+            <line x1="4" y1="12" x2="20" y2="12"/>
+            <line x1="4" y1="17" x2="20" y2="17"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <nav class="mobile-drawer" id="mobile-drawer" aria-label="Mobile navigation">
+      <a href="#why">Why Pruvr</a>
+      <a href="#architecture">How It Works</a>
+      <a href="#assurance">Assurance Modes</a>
+      <a href="#solutions">Solutions</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#brand">Brand Studio</a>
+      <button type="button" class="btn btn-accent" style="margin-top:6px; width:100%;" data-open-modal="demo">Request Demo &rarr;</button>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">
+            <span class="qed-glyph" aria-hidden="true"></span>
+            Proof-Carrying Enterprise AI
+          </div>
+          <h1>Answers You Can <span class="accent">Prove</span>. Not Just Generate.</h1>
+          <p class="hero-sub">
+            Standard AI guesses and hopes you won't notice. Pruvr binds every claim to exact source passages, preserves legal and clinical qualifiers, checks calculations deterministically, and abstains cleanly when your documents don't state the answer.
+          </p>
+          <div class="hero-ctas">
+            <button type="button" class="btn btn-accent btn-lg" data-open-modal="demo">Book a Live Walkthrough &rarr;</button>
+            <a class="btn btn-outline btn-lg" href="#architecture">See How It Works</a>
+          </div>
+          <div class="hero-trust">
+            <span><span class="check-icon" aria-hidden="true">&#10003;</span> Sentence-Level Citations</span>
+            <span><span class="check-icon" aria-hidden="true">&#10003;</span> Audited Formula Checks</span>
+            <span><span class="check-icon" aria-hidden="true">&#10003;</span> Fast Structural Indexing</span>
+            <span><span class="check-icon" aria-hidden="true">&#10003;</span> Cloud, VPC, or BYOC</span>
+          </div>
+        </div>
+
+        <!-- Live Interactive Proof Inspector (Pre-populated for No-JS resilience) -->
+        <div class="proof-shell" aria-label="Interactive Illustrative Citation Inspector">
+          <div class="proof-topbar">
+            <div class="proof-tabs" role="tablist" aria-label="Sample domain examples">
+              <button type="button" class="proof-tab active" data-demo="contracts" role="tab" aria-selected="true" tabindex="0">Legal Contracts</button>
+              <button type="button" class="proof-tab" data-demo="finance" role="tab" aria-selected="false" tabindex="-1">Financial Filings</button>
+              <button type="button" class="proof-tab" data-demo="specs" role="tab" aria-selected="false" tabindex="-1">Technical Specs</button>
+            </div>
+            <span class="proof-mode-badge" id="proof-mode-label">ILLUSTRATIVE · STRICT CITATION</span>
+          </div>
+          <div class="proof-body">
+            <div class="proof-query">
+              <div class="proof-query-label">Sample Enterprise Query</div>
+              <div id="proof-question">What is the aggregate liability cap in this Master Services Agreement, and what exceptions apply?</div>
+            </div>
+            <div class="proof-claims" id="proof-claims">
+              <button type="button" class="claim-item active" data-claim-idx="0" aria-pressed="true">
+                <div class="claim-meta">
+                  <span class="claim-pill">&#10003; SOURCE SPAN</span>
+                  <span class="claim-sid">Section 11.2 · p.14</span>
+                </div>
+                <div>Each party's aggregate liability is capped at total fees paid or payable during the twelve (12) months preceding the claim.</div>
+              </button>
+              <button type="button" class="claim-item" data-claim-idx="1" aria-pressed="false">
+                <div class="claim-meta">
+                  <span class="claim-pill">&#10003; SOURCE SPAN</span>
+                  <span class="claim-sid">Section 11.3 · p.14</span>
+                </div>
+                <div>Excluded Claims are uncapped and explicitly cover confidentiality breaches, gross negligence, willful misconduct, and third-party IP indemnification.</div>
+              </button>
+              <button type="button" class="claim-item" data-claim-idx="2" aria-pressed="false">
+                <div class="claim-meta">
+                  <span class="claim-pill math">&#10003; FORMULA CHECK</span>
+                  <span class="claim-sid">Exhibit A · Table 2, Row 4</span>
+                </div>
+                <div>At the contracted monthly fee of $18,500, the 12-month standard liability cap equals $222,000.</div>
+              </button>
+            </div>
+            <div class="witness-box" aria-live="polite">
+              <div class="witness-head">
+                <span id="witness-doc">Sample_MSA.pdf · Section 11.2 · Page 14</span>
+                <span id="witness-status">QUALIFIER PRESERVED</span>
+              </div>
+              <div class="witness-quote" id="witness-quote">"Except for Excluded Claims, each party's aggregate cumulative liability arising out of this Agreement shall not exceed the total fees paid or payable by Customer during the twelve (12) months immediately preceding the event giving rise to liability."</div>
+              <div class="witness-footer" id="witness-footer">
+                <span>Chars: 18,402–18,645</span>
+                <span>Exception kept: "Except for Excluded Claims"</span>
+                <span>Source: Native PDF text</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Architectural Pillars Ribbon -->
+    <div class="metrics-strip">
+      <div class="container metrics-grid">
+        <div class="metric-cell">
+          <div class="metric-val"><span>Sentence-Level</span> Citations</div>
+          <div class="metric-lbl">Exact passage &amp; table-row source anchors</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-val"><span>Fast</span> Structural Indexing</div>
+          <div class="metric-lbl">Deterministic document &amp; table parsing</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-val"><span>Permission-Aware</span> Search</div>
+          <div class="metric-lbl">Role-based access enforced before retrieval</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-val"><span>Clean</span> Abstention</div>
+          <div class="metric-lbl">Unsupported claims withheld automatically</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Why Standard RAG Fails -->
+    <section id="why" class="section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">The Verification Gap</span>
+          <h2>Probabilistic RAG is built to sound right. Pruvr is built to be auditable.</h2>
+          <p class="section-desc">
+            In legal, financial, clinical, and engineering workflows, a confident-sounding hallucination is worse than no answer at all.
+          </p>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <span class="contrast-tag tag-bad">Standard RAG Failure</span>
+            <h3>Silent Qualifier Stripping</h3>
+            <p>
+              LLMs routinely summarize <em>"Liability is capped at 12 months of fees, unless caused by gross negligence or IP infringement"</em> as a flat cap — erasing the exception that matters most.
+            </p>
+            <p class="proof-callout">
+              Pruvr checks and preserves source qualifiers and negations programmatically before a response ships.
+            </p>
+          </div>
+          <div class="card">
+            <span class="contrast-tag tag-bad">Standard RAG Failure</span>
+            <h3>Plausible-Looking Citation Drift</h3>
+            <p>
+              Chunk-level links point to a 600-word blob where the cited figure does not actually exist, forcing analysts to re-read whole filings just to trust one sentence.
+            </p>
+            <p class="proof-callout">
+              Pruvr ties every claim to an exact sentence or table-row passage with verifiable source offsets and content hashes.
+            </p>
+          </div>
+          <div class="card">
+            <span class="contrast-tag tag-bad">Standard RAG Failure</span>
+            <h3>Unchecked Mental Arithmetic</h3>
+            <p>
+              Generative models invent intermediate constants or round percentages loosely when computing margins, ratios, deadlines, or unit conversions.
+            </p>
+            <p class="proof-callout">
+              Pruvr executes every derived figure inside an audited formula engine using only source-bound inputs.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4-Step Proof Architecture -->
+    <section id="architecture" class="section-dark">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">How Pruvr Works</span>
+          <h2>Four clear stages from raw document to verifiable answer.</h2>
+          <p class="section-desc">
+            Deterministic structural parsing, multi-signal permissioned search, and strict source verification before any text reaches a user.
+          </p>
+        </div>
+        <div class="grid-4">
+          <div class="card-dark">
+            <div class="step-num">STAGE 01</div>
+            <h3>Structural Passage Indexing</h3>
+            <p>
+              Documents, multi-row tables, and headings are parsed into immutable sentence and row records with exact character offsets, page coordinates, and integrity hashes.
+            </p>
+            <div class="step-pills">
+              <span class="step-pill">Immutable Passages</span>
+              <span class="step-pill">Table Headers</span>
+              <span class="step-pill">Fast Indexing</span>
+            </div>
+          </div>
+          <div class="card-dark">
+            <div class="step-num">STAGE 02</div>
+            <h3>Multi-Signal Retrieval</h3>
+            <p>
+              Combines semantic similarity, exact lexical and model-number matching, and relationship traversal — filtered strictly by user permissions before ranking.
+            </p>
+            <div class="step-pills">
+              <span class="step-pill">Semantic + Lexical</span>
+              <span class="step-pill">Identifier Matching</span>
+              <span class="step-pill">Role-Based Access</span>
+            </div>
+          </div>
+          <div class="card-dark">
+            <div class="step-num">STAGE 03</div>
+            <h3>Deterministic Verification</h3>
+            <p>
+              Each drafted claim is audited programmatically: exact quote alignment, figure and unit checks, qualifier preservation, and audited formula execution for derived numbers.
+            </p>
+            <div class="step-pills">
+              <span class="step-pill">Source Alignment</span>
+              <span class="step-pill">Qualifier Check</span>
+              <span class="step-pill">Formula Engine</span>
+            </div>
+          </div>
+          <div class="card-dark">
+            <div class="step-num">STAGE 04</div>
+            <h3>Audited Delivery</h3>
+            <p>
+              Claims passing every check ship with clickable source anchors and audit logs. Unsupported statements are withheld — returning a clean abstention when evidence is missing.
+            </p>
+            <div class="step-pills">
+              <span class="step-pill">Verifiable Offsets</span>
+              <span class="step-pill">Audit Trail</span>
+              <span class="step-pill">Clean Abstention</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dual Assurance Modes -->
+    <section id="assurance">
+      <div class="container">
+        <div class="section-head center">
+          <span class="kicker">Dual Assurance Modes</span>
+          <h2>Choose the exact level of rigor each workspace requires.</h2>
+          <p class="section-desc">
+            Switch per workspace or per API request between fluent grounded synthesis and strict direct-citation mode.
+          </p>
+        </div>
+        <div class="grid-2">
+          <div class="mode-card featured">
+            <span class="mode-badge primary-badge">DEFAULT · ENTERPRISE KNOWLEDGE</span>
+            <h3>Standard Synthesis Mode</h3>
+            <p style="margin: 0; color: var(--ink-secondary); font-size: 14.5px;">
+              Built for analysts, support teams, and executive research that need complete, well-structured answers backed by layered automated verification.
+            </p>
+            <ul class="feature-list">
+              <li>Every claim passes deterministic source, numeric, and formula checks first</li>
+              <li>Independent second-pass review checks each statement against surrounding document context</li>
+              <li>Unsupported or ambiguous claims are automatically removed and recorded in audit logs</li>
+              <li>Preserves complete multi-item lists, tables, and cross-document comparisons</li>
+            </ul>
+          </div>
+          <div class="mode-card">
+            <span class="mode-badge secondary-badge">HIGH-ASSURANCE · REGULATED COMPLIANCE</span>
+            <h3>Strict Citation Mode</h3>
+            <p style="margin: 0; color: var(--ink-secondary); font-size: 14.5px;">
+              Built for legal review, regulatory filings, underwriting, and safety-critical manuals where every single fact must map directly to native source text.
+            </p>
+            <ul class="feature-list">
+              <li>Direct single-passage citation requirement tied strictly to native extracted text</li>
+              <li>Verifiable source offsets paired with immutable passage and file content hashes</li>
+              <li>Automatic retention of legal exceptions, conditions, and negation clauses</li>
+              <li>Clean abstention whenever direct source evidence is absent — never guesses</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Industry Solutions -->
+    <section id="solutions" class="section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">Built for High-Stakes Work</span>
+          <h2>Where being "mostly right" isn't acceptable.</h2>
+          <p class="section-desc">
+            Explore illustrative examples of how teams apply Pruvr across contracts, financial analysis, clinical guidance, and technical operations.
+          </p>
+        </div>
+
+        <div class="sol-tabs" role="tablist" aria-label="Industry solutions">
+          <button type="button" class="sol-tab active" data-sol="legal" role="tab" aria-selected="true" tabindex="0">Legal &amp; M&amp;A</button>
+          <button type="button" class="sol-tab" data-sol="finance" role="tab" aria-selected="false" tabindex="-1">Financial Services</button>
+          <button type="button" class="sol-tab" data-sol="clinical" role="tab" aria-selected="false" tabindex="-1">Healthcare &amp; Life Sciences</button>
+          <button type="button" class="sol-tab" data-sol="engineering" role="tab" aria-selected="false" tabindex="-1">Engineering &amp; Industrial</button>
+        </div>
+
+        <div class="sol-panel" id="sol-panel" aria-live="polite">
+          <div>
+            <h3 id="sol-title" style="font-family: var(--font-display); font-size: 24px; margin: 0 0 10px;">Contract Review &amp; M&amp;A Diligence Without Dropped Exceptions</h3>
+            <p id="sol-desc" style="color: var(--ink-secondary); margin: 0 0 16px; font-size: 15px;">Review MSAs, leases, and vendor agreements with deterministic clause checks that keep critical exceptions like "unless", "except", and "subject to" intact.</p>
+            <ul class="feature-list" id="sol-bullets">
+              <li>Exact sentence-level citations with section and page resolution</li>
+              <li>Automatic preservation of carve-outs and negations across complex terms</li>
+              <li>Clean abstention whenever a requested clause is absent from the data room</li>
+            </ul>
+          </div>
+          <div class="sol-example" id="sol-example">
+            <div class="ex-label">SAMPLE TRACE · CONTRACT REVIEW</div>
+            <div>Query: "Can Customer assign without consent in a merger?"</div>
+            <div class="ex-dim" style="margin:7px 0;">&rarr; Matched Section 14.1, Page 9 verbatim</div>
+            <div>&#10003; Answer: Neither party may assign without prior written consent, <strong>except</strong> in connection with a merger, acquisition, or sale of substantially all assets.</div>
+            <div class="ex-dim" style="margin-top:7px;">Exception preserved · Illustrative sample</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Security & Deployment -->
+    <section id="security">
+      <div class="container">
+        <div class="section-head center">
+          <span class="kicker">Enterprise Architecture</span>
+          <h2>Isolated by design. Deploy in our cloud or entirely inside yours.</h2>
+          <p class="section-desc">
+            Clean tenant boundaries, strict permission enforcement, and full compatibility with enterprise data residency requirements.
+          </p>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+            </div>
+            <h3>Permission-Aware Search</h3>
+            <p>
+              Document-level access policies are enforced across semantic, lexical, and relationship indexes prior to retrieval — and re-checked against your identity provider before display.
+            </p>
+          </div>
+          <div class="card">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><line x1="7" y1="7" x2="7.01" y2="7"/><line x1="7" y1="17" x2="7.01" y2="17"/></svg>
+            </div>
+            <h3>Strict Multi-Tenant Isolation</h3>
+            <p>
+              Enforced database Row-Level Security, isolated storage prefixes, and sanitized audit logs keep every customer workspace strictly separated without unnecessary infrastructure sprawl.
+            </p>
+          </div>
+          <div class="card">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+            </div>
+            <h3>Cloud SaaS, Private VPC, or BYOC</h3>
+            <p>
+              Launch quickly on Pruvr Cloud or deploy the full data plane inside your own AWS, Azure, or GCP account using your own model endpoints and KMS encryption keys.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section id="pricing" class="section-alt">
+      <div class="container">
+        <div class="section-head center">
+          <span class="kicker">Indicative Plans</span>
+          <h2>Predictable workspace plans built to scale with your team.</h2>
+          <p class="section-desc">
+            Start lean, expand smoothly, and enable Strict Citation Mode or full BYOC whenever compliance demands it.
+          </p>
+        </div>
+
+        <div class="pricing-toggle-wrap">
+          <span>Monthly</span>
+          <button type="button" class="toggle-btn" id="billing-toggle" role="switch" aria-checked="true" aria-label="Toggle annual billing">
+            <span class="toggle-knob"></span>
+          </button>
+          <span>Annual <span class="save-badge">Annual Billing</span></span>
+        </div>
+
+        <div class="grid-4">
+          <div class="price-card">
+            <div>
+              <div class="price-tier">Starter</div>
+              <p style="margin: 0; font-size: 13px; color: var(--ink-muted);">For early teams validating grounded workflows</p>
+              <div class="price-amount"><span data-price-monthly="99" data-price-annual="79">$79</span><span class="price-unit">/mo</span></div>
+              <ul class="feature-list" style="margin-top: 14px; font-size: 13.5px;">
+                <li>5,000 grounded queries / mo</li>
+                <li>Up to 3,000 active documents</li>
+                <li>Sentence-level citations &amp; REST API</li>
+                <li>Workspace chat &amp; embeddable widget</li>
+              </ul>
+            </div>
+            <button type="button" class="btn btn-outline" style="width: 100%;" data-open-modal="demo">Request Starter</button>
+          </div>
+
+          <div class="price-card pop">
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                <div class="price-tier">Growth</div>
+                <span class="save-badge">Recommended</span>
+              </div>
+              <p style="margin: 0; font-size: 13px; color: var(--ink-muted);">For product &amp; analyst teams in production</p>
+              <div class="price-amount"><span data-price-monthly="249" data-price-annual="199">$199</span><span class="price-unit">/mo</span></div>
+              <ul class="feature-list" style="margin-top: 14px; font-size: 13.5px;">
+                <li>25,000 grounded queries / mo</li>
+                <li>Up to 15,000 active documents</li>
+                <li>Standard Synthesis + Strict Citation modes</li>
+                <li>Role-based access, SSO/OIDC &amp; audit logs</li>
+              </ul>
+            </div>
+            <button type="button" class="btn btn-accent" style="width: 100%;" data-open-modal="demo">Request Growth &rarr;</button>
+          </div>
+
+          <div class="price-card">
+            <div>
+              <div class="price-tier">Scale</div>
+              <p style="margin: 0; font-size: 13px; color: var(--ink-muted);">For multi-department enterprise knowledge</p>
+              <div class="price-amount"><span data-price-monthly="699" data-price-annual="559">$559</span><span class="price-unit">/mo</span></div>
+              <ul class="feature-list" style="margin-top: 14px; font-size: 13.5px;">
+                <li>100,000 grounded queries / mo</li>
+                <li>Up to 75,000 active documents</li>
+                <li>Custom domain templates &amp; SAML 2.0</li>
+                <li>Dedicated throughput &amp; priority support</li>
+              </ul>
+            </div>
+            <button type="button" class="btn btn-outline" style="width: 100%;" data-open-modal="demo">Request Scale</button>
+          </div>
+
+          <div class="price-card">
+            <div>
+              <div class="price-tier">Enterprise BYOC</div>
+              <p style="margin: 0; font-size: 13px; color: var(--ink-muted);">Full data-plane sovereignty in your cloud</p>
+              <div class="price-amount">Custom</div>
+              <ul class="feature-list" style="margin-top: 14px; font-size: 13.5px;">
+                <li>Deploy in your AWS, Azure, or GCP VPC</li>
+                <li>Bring your own LLM &amp; KMS keys</li>
+                <li>Unlimited workspaces &amp; custom quotas</li>
+                <li>Dedicated solutions architecture</li>
+              </ul>
+            </div>
+            <button type="button" class="btn btn-primary" style="width: 100%;" data-open-modal="demo">Talk to Founders</button>
+          </div>
+        </div>
+        <p style="text-align:center; font-size:12.5px; color:var(--ink-muted); margin:16px 0 0;">
+          Indicative early-access pricing — final quotas and enterprise terms are tailored during onboarding.
+        </p>
+      </div>
+    </section>
+
+    <!-- Internal Brand & Logo Studio (Remove before public launch) -->
+    <section id="brand">
+      <div class="container">
+        <div class="section-head">
+          <span class="preview-note">INTERNAL BRAND PREVIEW · REMOVE BEFORE PUBLIC LAUNCH</span><br />
+          <span class="kicker">Color Palette &amp; Logo Studio</span>
+          <h2>Compare 12 executive WCAG AA/AAA color themes &amp; 3 original SVG marks live.</h2>
+          <p class="section-desc">
+            Every theme is tuned for crisp white surfaces, sharp executive contrast, and instant SVG logo &amp; favicon synchronization.
+          </p>
+        </div>
+
+        <!-- 12 Color Theme Picker Cards (Balanced 4x3 Grid) -->
+        <div class="theme-cards-grid">
+          <button type="button" class="theme-card selected" data-theme-pick="crimson" aria-pressed="true">
+            <div class="theme-swatches-mini">
+              <span style="background:#11131A;"></span>
+              <span style="background:#BE123C;"></span>
+              <span style="background:#FB7185;"></span>
+              <span style="background:#2C5980;"></span>
+              <span style="background:#FFFBFB;"></span>
+            </div>
+            <h4>1. Signal Crimson</h4>
+            <p>Crisp high-contrast crimson (#BE123C) + obsidian graphite on clean white.</p>
+          </button>
+
+          <button type="button" class="theme-card" data-theme-pick="burgundy" aria-pressed="false">
+            <div class="theme-swatches-mini">
+              <span style="background:#140C10;"></span>
+              <span style="background:#881337;"></span>
+              <span style="background:#F47292;"></span>
+              <span style="background:#334155;"></span>
+              <span style="background:#FCFBFB;"></span>
+            </div>
+            <h4>2. Burgundy Executive</h4>
+            <p>Deep Bordeaux (#881337, AAA) on pure snow — legal &amp; institutional authority.</p>
+          </button>
+
+          <button type="button" class="theme-card" data-theme-pick="obsidian" aria-pressed="false">
+            <div class="theme-swatches-mini">
+              <span style="background:#0D0F14;"></span>
+              <span style="background:#111318;"></span>
+              <span style="background:#576070;"></span>
+              <span style="background:#CBD5E1;"></span>
+              <span style="background:#FAFAFB;"></span>
+            </div>
+            <h4>3. Obsidian Monochrome</h4>
+            <p>Ultra-clean Swiss black &amp; graphite (#111318, AAA) on crisp gallery white.</p>
+          </button>
+
+          <button type="button" class="theme-card" data-theme-pick="nordic" aria-pressed="false">
+            <div class="theme-swatches-mini">
+              <span style="background:#0F141B;"></span>
+              <span style="background:#334155;"></span>
+              <span style="background:#94B8D7;"></span>
+              <span style="background:#2C5980;"></span>
+              <span style="background:#F8FAFC;"></span>
+            </div>
+            <h4>4. Nordic Slate</h4>
+            <p>Scandinavian titanium slate (#334155, AAA) + glacier steel highlights.</p>
+          </button>
+
+          <button type="button" class="theme-card" data-theme-pick="steel" aria-pressed="false">
+            <div class="theme-swatches-mini">
+              <span style="background:#0C141E;"></span>
+              <span style="background:#2C5980;"></span>
+              <span style="background:#7CB2DC;"></span>
+              <span style="background:#C47A2C;"></span>
+              <span style="background:#F6F8FA;"></span>
+            </div>
+            <h4>5. Steel Blue &amp; Copper</h4>
+            <p>Architectural brushed steel (#2C5980) + deep graphite + warm copper accent.</p>
+          </button>
+
+          <button type="button" class="theme-card" data-theme-pick="navy" aria-pressed="false">
+            <div class="theme-swatches-mini">
+              <span style="background:#071426;"></span>
+              <span style="background:#0F2D52;"></span>
+              <span style="background:#4A7FA7;"></span>
+              <span style="background:#84B2DF;"></span>
+              <span style="background:#F7F9FC;"></span>
+            </div>
+            <h4>6. Midnight Navy &amp; Steel</h4>
+            <p>Institutional midnight navy (#0F2D52) paired with brushed silver steel.</p>
+          </button>
+
+          <button type="button" class="theme-card" data-theme-pick="cobalt" aria-pressed="false">
+            <div class="theme-swatches-mini">
+              <span style="background:#0B111B;"></span>
+              <span style="background:#1D4ED8;"></span>
+              <span style="background:#75B2FF;"></span>
+              <span style="background:#3E4C63;"></span>
+              <span style="background:#F8FAFC;"></span>
+            </div>
+            <h4>7. Carbon &amp; Cobalt</h4>
+            <p>Carbon obsidian (#0B111B) + precision engineering cobalt (#1D4ED8).</p>
+          </button>
+
+          <button type="button" class="theme-card" data-theme-pick="azure" aria-pressed="false">
+            <div class="theme-swatches-mini">
+              <span style="background:#071929;"></span>
+              <span style="background:#0369A1;"></span>
+              <span style="background:#38BDF8;"></span>
+              <span style="background:#9A5B04;"></span>
+              <span style="background:#F5FAFF;"></span>
+            </div>
+            <h4>8. Electric Azure</h4>
+            <p>Clean vibrant sky blue (#0369A1 / #38BDF8) + deep ocean slate.</p>
+          </button>
+
+          <button type="button" class="theme-card" data-theme-pick="terracotta" aria-pressed="false">
+            <div class="theme-swatches-mini">
+              <span style="background:#141210;"></span>
+              <span style="background:#B54424;"></span>
+              <span style="background:#F08A68;"></span>
+              <span style="background:#334155;"></span>
+              <span style="background:#FCFBF9;"></span>
+            </div>
+            <h4>9. Warm Terracotta</h4>
+            <p>Refined editorial sienna (#B54424) + warm charcoal on alabaster white.</p>
+          </button>
+
+          <button type="button" class="theme-card" data-theme-pick="flame" aria-pressed="false">
+            <div class="theme-swatches-mini">
+              <span style="background:#121318;"></span>
+              <span style="background:#C2410C;"></span>
+              <span style="background:#FF8547;"></span>
+              <span style="background:#1D4ED8;"></span>
+              <span style="background:#FFFDF9;"></span>
+            </div>
+            <h4>10. Solar Orange</h4>
+            <p>Crisp startup vermilion (#C2410C / #FF8547) + charcoal on warm white.</p>
+          </button>
+
+          <button type="button" class="theme-card" data-theme-pick="bronze" aria-pressed="false">
+            <div class="theme-swatches-mini">
+              <span style="background:#131210;"></span>
+              <span style="background:#855320;"></span>
+              <span style="background:#E2B47D;"></span>
+              <span style="background:#2C5980;"></span>
+              <span style="background:#FAF9F6;"></span>
+            </div>
+            <h4>11. Champagne Bronze</h4>
+            <p>Architectural bronze (#855320) + espresso charcoal on crisp ivory.</p>
+          </button>
+
+          <button type="button" class="theme-card" data-theme-pick="gold" aria-pressed="false">
+            <div class="theme-swatches-mini">
+              <span style="background:#0B162C;"></span>
+              <span style="background:#9A5B04;"></span>
+              <span style="background:#FBBF24;"></span>
+              <span style="background:#0F2D52;"></span>
+              <span style="background:#FFFCF5;"></span>
+            </div>
+            <h4>12. Sunburst Gold &amp; Navy</h4>
+            <p>Refined amber gold (#9A5B04 / #FBBF24) paired with deep midnight navy.</p>
+          </button>
+        </div>
+
+        <!-- 3 Logo Concept Cards (Theme-Reactive SVGs + No-JS Fallbacks) -->
+        <div class="grid-3">
+          <div class="logo-concept-card" data-card-logo="a">
+            <div class="logo-preview-split">
+              <div class="logo-tile light">
+                <div class="logo-lockup">
+                  <span class="logo-mark-box js-logo-a"><img src="assets/logo-a-prism.svg" width="32" height="32" alt="" /></span>
+                  <span class="logo-wordmark">pruvr<span class="dot-ai">.ai</span></span>
+                </div>
+              </div>
+              <div class="logo-tile dark">
+                <div class="logo-lockup">
+                  <span class="logo-mark-box js-logo-a"><img src="assets/logo-a-prism.svg" width="32" height="32" alt="" /></span>
+                  <span class="logo-wordmark dark">pruvr<span class="dot-ai">.ai</span></span>
+                </div>
+              </div>
+            </div>
+            <div class="logo-card-body">
+              <h3>Concept A · Proof Prism P</h3>
+              <p>Bold geometric "P" with an embedded verification checkmark and corner seal. Sharp legibility down to 16px favicon size.</p>
+              <button type="button" class="btn btn-outline" style="width:100%;" data-logo="a">Preview Concept A in Navbar</button>
+            </div>
+          </div>
+
+          <div class="logo-concept-card selected" data-card-logo="b">
+            <div class="logo-preview-split">
+              <div class="logo-tile light">
+                <div class="logo-lockup">
+                  <span class="logo-mark-box js-logo-b"><img src="assets/logo-b-brackets.svg" width="32" height="32" alt="" /></span>
+                  <span class="logo-wordmark">pruvr<span class="dot-ai">.ai</span></span>
+                </div>
+              </div>
+              <div class="logo-tile dark">
+                <div class="logo-lockup">
+                  <span class="logo-mark-box js-logo-b"><img src="assets/logo-b-brackets.svg" width="32" height="32" alt="" /></span>
+                  <span class="logo-wordmark dark">pruvr<span class="dot-ai">.ai</span></span>
+                </div>
+              </div>
+            </div>
+            <div class="logo-card-body">
+              <h3>Concept B · Citation Brackets (Selected)</h3>
+              <p>Heavy-stroke citation brackets <code>[ &#10003; ]</code> enclosing a crisp Signal Crimson verification check — bold, unmistakable, and readable at 16px.</p>
+              <button type="button" class="btn btn-accent" style="width:100%;" data-logo="b">Preview Concept B in Navbar</button>
+            </div>
+          </div>
+
+          <div class="logo-concept-card" data-card-logo="c">
+            <div class="logo-preview-split">
+              <div class="logo-tile light">
+                <div class="logo-lockup">
+                  <span class="logo-mark-box js-logo-c"><img src="assets/logo-c-qed.svg" width="32" height="32" alt="" /></span>
+                  <span class="logo-wordmark">pruvr<span class="dot-ai">.ai</span></span>
+                </div>
+              </div>
+              <div class="logo-tile dark">
+                <div class="logo-lockup">
+                  <span class="logo-mark-box js-logo-c"><img src="assets/logo-c-qed.svg" width="32" height="32" alt="" /></span>
+                  <span class="logo-wordmark dark">pruvr<span class="dot-ai">.ai</span></span>
+                </div>
+              </div>
+            </div>
+            <div class="logo-card-body">
+              <h3>Concept C · Evidence Graph Seal</h3>
+              <p>Three evidence nodes converging into a square seal. Note: less distinct at 16px favicon size and shares visual territory with existing Q.E.D. marks.</p>
+              <button type="button" class="btn btn-outline" style="width:100%;" data-logo="c">Preview Concept C in Navbar</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="concept-sheet-wrap">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-wrap:wrap; gap:8px;">
+            <strong style="font-family:var(--font-display); font-size:15px;">Logo Presentation Sheet (Steel Blue &amp; Midnight Navy)</strong>
+            <span style="font-size:12.5px; color:var(--ink-muted);">Original custom geometric concepts · Run formal USPTO trademark clearance prior to filing</span>
+          </div>
+          <img src="assets/logo-concepts-steel.jpg" alt="Pruvr.ai Steel Blue and Midnight Navy Logo Concept Sheet showing Concepts A, B, and C" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Final CTA Banner -->
+    <section style="padding: 12px 0 46px;">
+      <div class="container">
+        <div class="cta-banner">
+          <div>
+            <h2>Bring your hardest document. See every claim checked live.</h2>
+            <p>Walk through a real contract, filing, or technical manual in a 20-minute founder session — zero hype, direct source verification.</p>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-accent btn-lg" data-open-modal="demo">Book a Live Demo &rarr;</button>
+            <a class="btn btn-outline btn-lg" href="#pricing" style="background:rgba(255,255,255,0.06); color:#F8FAFC; border-color:rgba(255,255,255,0.22);">View Plans</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="logo-lockup" style="margin-bottom: 12px;">
+            <span class="logo-mark-box js-active-logo"><img src="assets/logo-b-brackets.svg" width="32" height="32" alt="" /></span>
+            <span class="logo-wordmark dark">pruvr<span class="dot-ai">.ai</span></span>
+          </div>
+          <p style="font-size: 13.5px; max-width: 320px; margin: 0;">
+            Proof-carrying enterprise AI. Every answer anchored to exact source passages, checked deterministically, and backed by auditable provenance.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h4>Platform</h4>
+          <a href="#why">Why Pruvr</a>
+          <a href="#architecture">How It Works</a>
+          <a href="#assurance">Assurance Modes</a>
+          <a href="#security">Security &amp; BYOC</a>
+        </div>
+        <div class="footer-col">
+          <h4>Solutions</h4>
+          <a href="#solutions">Legal &amp; M&amp;A</a>
+          <a href="#solutions">Financial Services</a>
+          <a href="#solutions">Healthcare &amp; Clinical</a>
+          <a href="#solutions">Engineering &amp; Specs</a>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <a href="#pricing">Pricing</a>
+          <a href="#brand">Brand Studio</a>
+          <a href="mailto:hello@pruvr.ai">hello@pruvr.ai</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Pruvr AI. All rights reserved.</span>
+        <span>Built for verifiable answers · pruvr.ai</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Accessible Native <dialog> Demo Request Modal -->
+  <dialog class="demo-dialog" id="demo-dialog" aria-labelledby="modal-title">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="modal-title">Book a Live Walkthrough</h3>
+        <button type="button" class="modal-close" id="modal-close" aria-label="Close dialog">&times;</button>
+      </div>
+      <p style="margin: 0 0 14px; font-size: 13.5px; color: var(--ink-secondary);">
+        Bring one of your hardest contracts, filings, or technical manuals — we'll walk through live source-anchored verification together.
+      </p>
+      <form id="demo-form">
+        <div class="form-field">
+          <label for="f-name">Full Name</label>
+          <input id="f-name" type="text" required placeholder="Alex Rivera" />
+        </div>
+        <div class="form-field">
+          <label for="f-email">Work Email</label>
+          <input id="f-email" type="email" required placeholder="alex@company.com" />
+        </div>
+        <div class="form-field">
+          <label for="f-usecase">Primary Use Case</label>
+          <select id="f-usecase">
+            <option>Legal &amp; Contract Review</option>
+            <option>Financial Filings &amp; Diligence</option>
+            <option>Healthcare &amp; Clinical Guidelines</option>
+            <option>Engineering &amp; Industrial Specs</option>
+            <option>Private VPC / Enterprise BYOC</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-accent" style="width: 100%;">Compose Request Email &rarr;</button>
+        <p class="form-note">
+          Submitting opens your email client pre-addressed to <a href="mailto:hello@pruvr.ai" style="text-decoration:underline;">hello@pruvr.ai</a>.
+        </p>
+      </form>
+    </div>
+  </dialog>
+
+  <script src="app.js?v=3"></script>
+</body>
+</html>
